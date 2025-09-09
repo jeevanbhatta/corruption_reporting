@@ -9,13 +9,17 @@
   <body>
     <main class="container">
       <header>
-        <h1>Report Corruption</h1>
-        <p class="subtitle">Share what happened. You may submit anonymously.</p>
+        <h1 id="title">Report Corruption</h1>
+        <p id="subtitle" class="subtitle">Share what happened. You may submit anonymously.</p>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" id="lang-np" class="lang-btn">नेपाली</button>
+          <button type="button" id="lang-en" class="lang-btn">English</button>
+        </div>
       </header>
 
       <form id="report-form" novalidate enctype="multipart/form-data">
         <div class="form-group">
-          <label for="incidentType">Incident type</label>
+          <label id="label-incidentType" for="incidentType">Incident type</label>
           <select id="incidentType" name="incidentType">
             <option value="" selected>Optional</option>
             <option>Bribery</option>
@@ -25,26 +29,26 @@
             <option>Abuse of power</option>
             <option>Other</option>
           </select>
-          <div class="help-text">Optional</div>
+          <div id="help-incidentType" class="help-text">Optional</div>
         </div>
 
         <div class="form-group">
-          <label for="description">What happened?</label>
+          <label id="label-description" for="description">What happened?</label>
           <textarea id="description" name="description" rows="5" placeholder="Describe the incident..." required></textarea>
-          <div class="help-text">Required. Please avoid sensitive details that risk your safety.</div>
+          <div id="help-description" class="help-text">Required. Please avoid sensitive details that risk your safety.</div>
         </div>
 
         <div class="grid">
           <div class="form-group">
-            <label for="date">When did it happen? (optional)</label>
+            <label id="label-date" for="date">When did it happen? (optional)</label>
             <input id="date" name="date" type="date" />
-            <div class="help-text">Optional</div>
+            <div id="help-date" class="help-text">Optional</div>
           </div>
 
           <div class="form-group">
-            <label for="location">Location (optional)</label>
+            <label id="label-location" for="location">Location (optional)</label>
             <input id="location" name="location" type="text" placeholder="City/office/department" />
-            <div class="help-text">Optional</div>
+            <div id="help-location" class="help-text">Optional</div>
           </div>
         </div>
 
@@ -52,34 +56,34 @@
 
         <div class="form-group inline">
           <input id="anonymous" name="anonymous" type="checkbox" checked />
-          <label for="anonymous">Submit anonymously</label>
+          <label id="label-anonymous" for="anonymous">Submit anonymously</label>
         </div>
 
         <div class="grid">
           <div class="form-group">
-            <label for="name">Your name (optional)</label>
+            <label id="label-name" for="name">Your name (optional)</label>
             <input id="name" name="name" type="text" placeholder="Leave blank to remain anonymous" />
           </div>
           <div class="form-group">
-            <label for="contact">Contact info (optional)</label>
+            <label id="label-contact" for="contact">Contact info (optional)</label>
             <input id="contact" name="contact" type="text" placeholder="Email or phone" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="video">Upload video (optional)</label>
+          <label id="label-video" for="video">Upload video (optional)</label>
           <input id="video" name="video" type="file" accept="video/*" />
-          <div class="help-text">Max 200 MB. MP4/WEBM/MOV/OGG</div>
+          <div id="help-video" class="help-text">Max 200 MB. MP4/WEBM/MOV/OGG</div>
         </div>
 
-        <p class="privacy">
+        <p id="privacy" class="privacy">
           By submitting, you agree that your report will be stored locally on this
           server in a simple file. Do not include passwords, financial account
           numbers, or other highly sensitive information. If you choose anonymity,
           do not share identifying details.
         </p>
 
-        <button type="submit" class="btn">Submit report</button>
+        <button id="submit-btn" type="submit" class="btn">Submit report</button>
         <div id="status" role="status" aria-live="polite"></div>
       </form>
 

@@ -19,6 +19,9 @@ npm start
 
 App will be available at `http://localhost:3000`.
 
+### Language
+- Default language is Nepali (नेपाली). Use the toggle at the top to switch between Nepali and English.
+
 ### Storage
 - Reports are saved to `data/reports.json`.
 - This is a simple file-based store for demo/small deployments.

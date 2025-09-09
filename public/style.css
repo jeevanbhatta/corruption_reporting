@@ -27,6 +27,9 @@ body {
 header { margin-bottom: 24px; }
 h1 { margin: 0 0 6px; font-size: 28px; }
 .subtitle { margin: 0; color: var(--muted); }
+.lang-switch { margin-top: 10px; display: flex; gap: 8px; }
+.lang-btn { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.lang-btn.active { background: var(--primary); color: #02140a; border-color: var(--primary); }
 
 form {
   background: var(--panel);
