@@ -61,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { value: 'Favoritism', label: 'पक्षपात' },
         { value: 'Abuse of power', label: 'शक्ति दुरुपयोग' },
         { value: 'Other', label: 'अन्य' }
-      ]
+      ],
+      footer: 'भ्रष्टाचारविरुद्ध आवाज उठाउनुभएकोमा धन्यवाद। सुरक्षित रहनुहोस्।'
     },
     en: {
       title: 'Report Corruption',
@@ -98,7 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { value: 'Favoritism', label: 'Favoritism' },
         { value: 'Abuse of power', label: 'Abuse of power' },
         { value: 'Other', label: 'Other' }
-      ]
+      ],
+      footer: 'Thank you for helping shine a light. Stay safe.'
     }
   };
 
@@ -121,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('help-video').textContent = t.videoHelp;
     document.getElementById('privacy').textContent = t.privacy;
     document.getElementById('submit-btn').textContent = t.submit;
+    document.getElementById('footer-msg').textContent = t.footer;
 
     // Placeholders
     document.getElementById('description').placeholder = t.placeholders.description;
