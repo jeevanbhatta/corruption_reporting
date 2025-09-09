@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const i18n = {
     np: {
       title: 'भ्रष्टाचार रिपोर्ट गर्नुहोस्',
-      subtitle: 'क what भयो भन्नुहोस्। तपाईं गोप्य रूपमा पठाउन सक्नुहुन्छ।',
+      subtitle: 'के भयो भन्नुहोस्। तपाईं गोप्य रूपमा पठाउन सक्नुहुन्छ।',
       incidentType: 'घटनाको प्रकार',
       incidentTypeHelp: 'ऐच्छिक',
       description: 'के भयो?',
@@ -46,7 +46,22 @@ document.addEventListener('DOMContentLoaded', () => {
       submit: 'रिपोर्ट पठाउनुहोस्',
       statusSubmitting: 'पठाइँदैछ...',
       statusSuccess: 'धन्यवाद। तपाईंको रिपोर्ट सफलतापूर्वक पठाइयो।',
-      statusNeedDescription: 'कृपया छोटो विवरण लेख्नुहोस्।'
+      statusNeedDescription: 'कृपया छोटो विवरण लेख्नुहोस्।',
+      placeholders: {
+        description: 'घटनाको विवरण लेख्नुहोस्...',
+        location: 'सहर/कार्यालय/विभाग',
+        name: 'गोप्य रहन खाली छोड्नुहोस्',
+        contact: 'इमेल वा फोन'
+      },
+      incidentTypeOptions: [
+        { value: '', label: 'ऐच्छिक' },
+        { value: 'Bribery', label: 'घुसखोरी' },
+        { value: 'Embezzlement', label: 'हिनामिना' },
+        { value: 'Fraud', label: 'ठगी' },
+        { value: 'Favoritism', label: 'पक्षपात' },
+        { value: 'Abuse of power', label: 'शक्ति दुरुपयोग' },
+        { value: 'Other', label: 'अन्य' }
+      ]
     },
     en: {
       title: 'Report Corruption',
@@ -68,7 +83,22 @@ document.addEventListener('DOMContentLoaded', () => {
       submit: 'Submit report',
       statusSubmitting: 'Submitting...',
       statusSuccess: 'Thank you. Your report was submitted successfully.',
-      statusNeedDescription: 'Please enter a brief description.'
+      statusNeedDescription: 'Please enter a brief description.',
+      placeholders: {
+        description: 'Describe the incident...',
+        location: 'City/office/department',
+        name: 'Leave blank to remain anonymous',
+        contact: 'Email or phone'
+      },
+      incidentTypeOptions: [
+        { value: '', label: 'Optional' },
+        { value: 'Bribery', label: 'Bribery' },
+        { value: 'Embezzlement', label: 'Embezzlement' },
+        { value: 'Fraud', label: 'Fraud' },
+        { value: 'Favoritism', label: 'Favoritism' },
+        { value: 'Abuse of power', label: 'Abuse of power' },
+        { value: 'Other', label: 'Other' }
+      ]
     }
   };
 
@@ -91,6 +121,23 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('help-video').textContent = t.videoHelp;
     document.getElementById('privacy').textContent = t.privacy;
     document.getElementById('submit-btn').textContent = t.submit;
+
+    // Placeholders
+    document.getElementById('description').placeholder = t.placeholders.description;
+    document.getElementById('location').placeholder = t.placeholders.location;
+    document.getElementById('name').placeholder = t.placeholders.name;
+    document.getElementById('contact').placeholder = t.placeholders.contact;
+
+    // Incident type options (translate labels, keep values stable)
+    const select = document.getElementById('incidentType');
+    while (select.firstChild) select.removeChild(select.firstChild);
+    for (const opt of t.incidentTypeOptions) {
+      const o = document.createElement('option');
+      o.value = opt.value;
+      o.textContent = opt.label;
+      if (opt.value === '') o.selected = true;
+      select.appendChild(o);
+    }
 
     npBtn.classList.toggle('active', lang === 'np');
     enBtn.classList.toggle('active', lang === 'en');
